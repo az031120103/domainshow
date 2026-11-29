@@ -5,68 +5,116 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>域名展示页</title>
     <style>
+        :root {
+            color-scheme: dark;
+            --page: #0b0b0d;
+            --surface: #141416;
+            --surface-raised: #1b1b1e;
+            --text: #f4f1ef;
+            --muted: #a6a1a0;
+            --line: rgba(255, 255, 255, 0.11);
+            --accent: #e5243b;
+            --accent-hover: #ff334b;
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, rgba(255, 0, 150, 0.3), rgba(0, 204, 255, 0.3)), url('https://via.placeholder.com/1920x1080') no-repeat center center/cover;
-            backdrop-filter: blur(15px);
-            text-align: center;
-            padding: 20px;
-            color: #333;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            min-height: 100svh;
             margin: 0;
+            padding: 48px 24px;
+            display: grid;
+            place-items: center;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(229, 36, 59, 0.12), transparent 48%),
+                var(--page);
+            font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            text-align: center;
+            -webkit-font-smoothing: antialiased;
         }
         .container {
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(15px);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
-            max-width: 90%;
-            width: 420px;
+            position: relative;
+            width: min(100%, 560px);
+            padding: clamp(30px, 6vw, 58px) clamp(24px, 7vw, 68px);
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(255,255,255,.035), transparent 38%), var(--surface);
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--accent);
+            border-radius: 3px;
+            box-shadow: 0 28px 90px rgba(0, 0, 0, .46);
         }
         h1 {
-            color: #007BFF;
-            font-size: 1.8em;
+            margin: 0 0 18px;
+            color: var(--text);
+            font-size: clamp(1.45rem, 4vw, 1.8rem);
+            font-weight: 650;
+            line-height: 1.35;
+            letter-spacing: -.035em;
+            overflow-wrap: anywhere;
+        }
+        .container > p {
+            margin: 0 auto 24px;
+            color: var(--muted);
+            font-size: .96rem;
+            line-height: 1.8;
         }
         .aliyun-buy-link {
             display: block;
-            width: 150px;
-            height: 40px;
-            line-height: 40px;
+            width: min(100%, 220px);
+            min-height: 48px;
             margin: 0 auto;
             color: #fff;
-            font-size: 22px;
-            background-color: #e91e63;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 46px;
+            text-decoration: none;
+            transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+        }
+        .aliyun-buy-link:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        .aliyun-buy-link:focus-visible, a:focus-visible {
+            outline: 2px solid #ff7b89;
+            outline-offset: 4px;
         }
         .contact {
-            margin-top: 20px;
-            font-size: 1em;
+            margin-top: 22px;
+            font-size: .95rem;
         }
         .contact p {
-            margin: 12px 0;
+            min-height: 54px;
+            margin: 0;
+            padding: 13px 4px;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 9px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
         }
-        .contact p i {
-            margin-right: 10px;
-            color: #007BFF;
-        }
-        a {
-            color: #007BFF;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
+        .contact p:last-child { border-bottom: 0; }
+        .contact p strong { color: var(--text); font-weight: 550; }
+        .contact p i { color: var(--accent); }
+        a { color: #f06a78; text-decoration: none; }
+        a:hover { color: #ff8c98; text-decoration: underline; }
         hr {
-            border: none;
             height: 1px;
-            background-color: #ccc;
-            margin: 20px 0;
+            margin: 30px 0;
+            border: 0;
+            background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+        }
+        @media (max-width: 480px) {
+            body { padding: 24px 16px; }
+            .container { padding: 30px 20px; }
+            .contact p { font-size: .88rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
