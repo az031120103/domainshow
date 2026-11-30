@@ -6,112 +6,142 @@
     <title>域名展示页</title>
     <style>
         :root {
-            color-scheme: dark;
-            --page: #0b0b0d;
-            --surface: #141416;
-            --surface-raised: #1b1b1e;
-            --text: #f4f1ef;
-            --muted: #a6a1a0;
-            --line: rgba(255, 255, 255, 0.11);
-            --accent: #e5243b;
-            --accent-hover: #ff334b;
+            color-scheme: light;
+            --page: #f3f3f3;
+            --surface: #fff;
+            --text: #171719;
+            --muted: #77777b;
+            --line: #e5e5e7;
+            --accent: #d80f2c;
+            --accent-hover: #b80b24;
         }
         * { box-sizing: border-box; }
         body {
             min-height: 100svh;
             margin: 0;
-            padding: 48px 24px;
+            padding: 20px 16px;
             display: grid;
             place-items: center;
             color: var(--text);
-            background:
-                radial-gradient(ellipse at 50% 0%, rgba(229, 36, 59, 0.12), transparent 48%),
-                var(--page);
+            background: var(--page);
             font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
             text-align: center;
             -webkit-font-smoothing: antialiased;
         }
         .container {
-            position: relative;
-            width: min(100%, 560px);
-            padding: clamp(30px, 6vw, 58px) clamp(24px, 7vw, 68px);
-            overflow: hidden;
-            background: linear-gradient(160deg, rgba(255,255,255,.035), transparent 38%), var(--surface);
-            border: 1px solid var(--line);
+            width: min(100%, 620px);
+            padding: clamp(20px, 4vw, 34px) clamp(18px, 6vw, 54px);
+            background: var(--surface);
+            border: 1px solid #e3e3e3;
             border-top: 2px solid var(--accent);
-            border-radius: 3px;
-            box-shadow: 0 28px 90px rgba(0, 0, 0, .46);
+            border-radius: 2px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .07);
         }
         h1 {
-            margin: 0 0 18px;
+            margin: 0 0 8px;
             color: var(--text);
-            font-size: clamp(1.45rem, 4vw, 1.8rem);
+            font-size: clamp(1.2rem, 4vw, 1.55rem);
             font-weight: 650;
-            line-height: 1.35;
-            letter-spacing: -.035em;
+            line-height: 1.28;
+            letter-spacing: -.025em;
             overflow-wrap: anywhere;
         }
         .container > p {
-            margin: 0 auto 24px;
+            margin: 0 auto 12px;
             color: var(--muted);
-            font-size: .96rem;
-            line-height: 1.8;
+            font-size: .86rem;
+            line-height: 1.55;
         }
         .aliyun-buy-link {
             display: block;
-            width: min(100%, 220px);
-            min-height: 48px;
+            width: min(100%, 190px);
+            min-height: 40px;
             margin: 0 auto;
             color: #fff;
             background: var(--accent);
             border: 1px solid var(--accent);
             border-radius: 2px;
-            font-size: 17px;
+            font-size: 15px;
             font-weight: 600;
-            line-height: 46px;
+            line-height: 38px;
             text-decoration: none;
-            transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+            transition: background-color .18s ease, border-color .18s ease;
         }
         .aliyun-buy-link:hover {
             background: var(--accent-hover);
             border-color: var(--accent-hover);
             text-decoration: none;
-            transform: translateY(-1px);
         }
-        .aliyun-buy-link:focus-visible, a:focus-visible {
-            outline: 2px solid #ff7b89;
-            outline-offset: 4px;
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #e9495e;
+            outline-offset: 2px;
         }
         .contact {
-            margin-top: 22px;
-            font-size: .95rem;
+            margin-top: 12px;
+            font-size: .84rem;
         }
         .contact p {
-            min-height: 54px;
+            min-height: 40px;
             margin: 0;
-            padding: 13px 4px;
-            display: flex;
+            padding: 5px 0;
+            display: grid;
+            grid-template-columns: minmax(74px, .7fr) minmax(0, 1fr) 94px;
             align-items: center;
-            justify-content: center;
-            gap: 9px;
+            gap: 8px;
             color: var(--muted);
+            text-align: left;
             border-bottom: 1px solid var(--line);
         }
         .contact p:last-child { border-bottom: 0; }
         .contact p strong { color: var(--text); font-weight: 550; }
-        .contact p i { color: var(--accent); }
-        a { color: #f06a78; text-decoration: none; }
-        a:hover { color: #ff8c98; text-decoration: underline; }
+        .contact p i { margin-right: 5px; color: var(--accent); }
+        .contact p .contact-value {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            color: var(--accent);
+        }
+        .contact-action {
+            width: 94px;
+            min-height: 32px;
+            padding: 0 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            font: inherit;
+            font-size: 11px;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .contact-action:hover { color: #fff; background: var(--accent-hover); text-decoration: none; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent-hover); text-decoration: underline; }
         hr {
             height: 1px;
-            margin: 30px 0;
+            margin: 14px 0;
             border: 0;
-            background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+            background: var(--line);
         }
         @media (max-width: 480px) {
-            body { padding: 24px 16px; }
-            .container { padding: 30px 20px; }
-            .contact p { font-size: .88rem; }
+            body { padding: 10px; }
+            .container { padding: 18px 14px; }
+            h1 { margin-bottom: 6px; }
+            .container > p { margin-bottom: 9px; font-size: .8rem; }
+            .contact { margin-top: 9px; font-size: .78rem; }
+            .contact p { min-height: 36px; grid-template-columns: minmax(68px, .72fr) minmax(0, 1fr) 86px; gap: 5px; }
+            .contact-action { width: 86px; min-height: 30px; font-size: 10px; }
+            hr { margin: 10px 0; }
+        }
+        @media (max-height: 720px) {
+            body { padding-top: 8px; padding-bottom: 8px; }
+            .container { padding-top: 15px; padding-bottom: 15px; }
+            hr { margin-top: 8px; margin-bottom: 8px; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -133,9 +163,9 @@
         </div>
         
         <div class="contact">
-            <p><i class="fab fa-weixin"></i><strong>微信：</strong> 152-7122-6579</p>
-            <p><i class="fab fa-qq"></i><strong>QQ：</strong> 290702556</p>
-            <p><i class="fas fa-envelope"></i><strong>邮箱：</strong> <a href="mailto:290702556@qq.com">290702556@qq.com</a></p>
+            <p><span><i class="fab fa-weixin"></i><strong>微信：</strong></span><span class="contact-value">152-7122-6579</span><button class="contact-action" type="button" data-copy="152-7122-6579">复制微信号</button></p>
+            <p><span><i class="fab fa-qq"></i><strong>QQ：</strong></span><span class="contact-value">290702556</span><button class="contact-action" type="button" data-copy="290702556">复制 QQ 号</button></p>
+            <p><span><i class="fas fa-envelope"></i><strong>邮箱：</strong></span><a class="contact-value" href="mailto:290702556@qq.com">290702556@qq.com</a><a class="contact-action" href="mailto:290702556@qq.com">发送邮件 ↗</a></p>
         </div>
         
         <hr>
@@ -148,9 +178,9 @@
         </div>
         
         <div class="contact">
-            <p><i class="fab fa-weixin"></i><strong>WeChat:</strong> 152-7122-6579</p>
-            <p><i class="fab fa-qq"></i><strong>QQ:</strong> 290702556</p>
-            <p><i class="fas fa-envelope"></i><strong>Email:</strong> <a href="mailto:290702556@qq.com">290702556@qq.com</a></p>
+            <p><span><i class="fab fa-weixin"></i><strong>WeChat:</strong></span><span class="contact-value">152-7122-6579</span><button class="contact-action" type="button" data-copy="152-7122-6579">Copy WeChat</button></p>
+            <p><span><i class="fab fa-qq"></i><strong>QQ:</strong></span><span class="contact-value">290702556</span><button class="contact-action" type="button" data-copy="290702556">Copy QQ</button></p>
+            <p><span><i class="fas fa-envelope"></i><strong>Email:</strong></span><a class="contact-value" href="mailto:290702556@qq.com">290702556@qq.com</a><a class="contact-action" href="mailto:290702556@qq.com">Send email ↗</a></p>
         </div>
     </div>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"1c9e05e21d584bb69a916949cbf99c0e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
@@ -171,6 +201,20 @@
       link.href = targetUrl;
     });
   })();
+
+  document.querySelectorAll('[data-copy]').forEach(function(button) {
+    button.addEventListener('click', async function() {
+      var originalLabel = button.textContent;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = '已复制';
+        window.setTimeout(function() { button.textContent = originalLabel; }, 1200);
+      } catch (error) {
+        button.textContent = '复制失败';
+        window.setTimeout(function() { button.textContent = originalLabel; }, 1200);
+      }
+    });
+  });
 </script>
 </body>
 </html>
